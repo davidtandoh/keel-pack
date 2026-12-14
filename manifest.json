@@ -1,0 +1,143 @@
+{
+  "name": "keel-pack",
+  "version": "0.1.0",
+  "license": "MIT",
+  "brand": "keel",
+  "harnesses": [
+    "codex",
+    "claude",
+    "antigravity"
+  ],
+  "rules": [
+    {
+      "name": "AGENTS.starter",
+      "path": "rules/AGENTS.starter.md",
+      "description": "Drop-in universal engineering rules for AGENTS.md, CLAUDE.md, or GEMINI.md."
+    }
+  ],
+  "installer": "scripts/install.sh",
+  "skills": [
+    {
+      "name": "project-context-refresh",
+      "category": "understand-and-design",
+      "path": "skills/project-context-refresh/SKILL.md",
+      "description": "Build a read-only one-screen repository working packet in under five minutes."
+    },
+    {
+      "name": "codebase-mental-model",
+      "category": "understand-and-design",
+      "path": "skills/codebase-mental-model/SKILL.md",
+      "description": "Build and maintain a diagram-led component map derived from source code and config."
+    },
+    {
+      "name": "system-design-assessment",
+      "category": "understand-and-design",
+      "path": "skills/system-design-assessment/SKILL.md",
+      "description": "Evaluate boundaries, data ownership, reliability, and deployment trade-offs before implementation."
+    },
+    {
+      "name": "domain-modeling",
+      "category": "understand-and-design",
+      "path": "skills/domain-modeling/SKILL.md",
+      "description": "Maintain a crisp domain GLOSSARY.md and append-only Architecture Decision Records."
+    },
+    {
+      "name": "grill-me",
+      "category": "understand-and-design",
+      "path": "skills/grill-me/SKILL.md",
+      "description": "Walk a design dependency tree one frontier question at a time until assumptions are settled."
+    },
+    {
+      "name": "wayfinder",
+      "category": "understand-and-design",
+      "path": "skills/wayfinder/SKILL.md",
+      "description": "Chart large multi-session efforts as a dependency graph of decision tickets before coding."
+    },
+    {
+      "name": "untangle",
+      "category": "understand-and-design",
+      "path": "skills/untangle/SKILL.md",
+      "description": "Audit one repository area for hidden/needless coupling and propose small incremental fixes."
+    },
+    {
+      "name": "diagnosing-bugs",
+      "category": "build-and-debug",
+      "path": "skills/diagnosing-bugs/SKILL.md",
+      "description": "Reproduce, isolate, form falsifiable hypotheses, and verify with a tight regression test before fixing."
+    },
+    {
+      "name": "spec-delivery-loop",
+      "category": "build-and-debug",
+      "path": "skills/spec-delivery-loop/SKILL.md",
+      "description": "Deliver an approved spec end to end: traceable plan, smallest coherent change, focused tests, aggregate gate, and diff review."
+    },
+    {
+      "name": "coding-standards",
+      "category": "build-and-debug",
+      "path": "skills/coding-standards/SKILL.md",
+      "description": "Concise, stack-neutral rules for code structure, Rust, shell scripts, tests, upstream boundaries, and technical writing."
+    },
+    {
+      "name": "apply-playbooks",
+      "category": "build-and-debug",
+      "path": "skills/apply-playbooks/SKILL.md",
+      "description": "Map repository engineering playbooks into checkable acceptance criteria and report verified adherence."
+    },
+    {
+      "name": "task-checkpoint",
+      "category": "ship-and-reliability",
+      "path": "skills/task-checkpoint/SKILL.md",
+      "description": "Maintain a minimal Git-backed task progress checkpoint for clean handoff and fresh-session recovery."
+    },
+    {
+      "name": "git-publish",
+      "category": "ship-and-reliability",
+      "path": "skills/git-publish/SKILL.md",
+      "description": "Turn local work into verified commits, pushed branches, and PRs with guarded divergence reconciliation."
+    },
+    {
+      "name": "correct",
+      "category": "ship-and-reliability",
+      "path": "skills/correct/SKILL.md",
+      "description": "Turn repeated agent mistakes into structural guards (architecture, types, lint/CI checks, tests; docs last)."
+    },
+    {
+      "name": "agent-reliability",
+      "category": "ship-and-reliability",
+      "path": "skills/agent-reliability/SKILL.md",
+      "description": "Apply SRE practices to agents: SLOs, trace SLIs, blast-radius limits, eval-gated releases, and postmortems."
+    },
+    {
+      "name": "request-workstream-router",
+      "category": "multi-agent-and-context",
+      "path": "skills/request-workstream-router/SKILL.md",
+      "description": "Split independent deliverables safely across isolated worktrees without concurrent checkout collisions."
+    },
+    {
+      "name": "context-efficient-session",
+      "category": "multi-agent-and-context",
+      "path": "skills/context-efficient-session/SKILL.md",
+      "description": "Keep context windows tight via tiered context loading, capped build logs, and clean checkpoints."
+    },
+    {
+      "name": "unslop-writing",
+      "category": "multi-agent-and-context",
+      "path": "skills/unslop-writing/SKILL.md",
+      "description": "Tighten generic or padded technical prose while preserving every supported fact, qualifier, and voice."
+    }
+  ],
+  "hooks": [
+    {
+      "name": "destructive-command-guard",
+      "path": "hooks/destructive-command-guard.py",
+      "stage": "PreToolUse",
+      "runtime": "python3-stdlib"
+    },
+    {
+      "name": "public-hygiene-check",
+      "path": "hooks/public-hygiene-check.py",
+      "stage": "PreCommit / PreToolUse",
+      "runtime": "python3-stdlib"
+    }
+  ]
+}
