@@ -30,8 +30,14 @@ Before running any arm:
 Score recorded attempts against the recomputed plan:
 
 ```sh
+# Check for regressions (default criterion: regression)
 keel benchmark score --suite <SUITE> --results <RESULTS> --json
+
+# Explicitly test whether the challenger improves over baseline
+keel benchmark score --suite <SUITE> --results <RESULTS> --criterion improvement --json
 ```
+
+The default criterion is `regression`; pass `--criterion improvement` explicitly when evaluating whether a challenger improves over baseline (note that tied acceptance counts qualify under neither `regression` nor `improvement`).
 
 In every experiment report, state candidly:
 - Exact sample size **`N`** (tasks/attempts per arm)
@@ -53,15 +59,15 @@ In every experiment report, state candidly:
      --dry-run --json
    ```
    Re-run with `--apply` to record the content-addressed proposal ID.
-2. **Require explicit owner approval before applying:**
+2. **Require explicit owner approval and save the grant receipt:**
    ```sh
-   keel proposals approve --store <STORE> --config <CONFIG> --id <ID> --owner <OWNER> --decision <DECISION> --apply
-   keel proposals apply --store <STORE> --config <CONFIG> --grant <GRANT> --apply
+   keel proposals approve --store <STORE> --config <CONFIG> --id <ID> --owner <OWNER> --decision <DECISION> --apply > "$scratch/grant.json"
+   keel proposals apply --store <STORE> --config <CONFIG> --grant "$scratch/grant.json" --apply
    ```
    Or record rejection with `keel proposals reject`.
 3. **Revert immediately on regression (`H1 -> H0`):**
    ```sh
-   keel rollback --store <STORE> --config <CONFIG> --grant <GRANT> --dry-run
-   keel rollback --store <STORE> --config <CONFIG> --grant <GRANT> --apply
+   keel rollback --store <STORE> --config <CONFIG> --grant "$scratch/grant.json" --dry-run
+   keel rollback --store <STORE> --config <CONFIG> --grant "$scratch/grant.json" --apply
    ```
    Verify `keel proposals status --store <STORE> --config <CONFIG> --id <ID> --json` confirms restoration of exact prior `H0` bytes.
