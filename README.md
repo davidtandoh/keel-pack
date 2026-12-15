@@ -1,10 +1,10 @@
 # `keel-pack` — Harness-Neutral Engineering Method Pack
 
-Zero-dependency starter pack of **18 engineering skills**, **starter agent rules (`AGENTS.starter.md`)**, and **2 Python 3 stdlib safety/hygiene hooks** for **Codex CLI**, **Claude Code**, and **Antigravity** — built to pair with [Keel](https://github.com/davidtandoh/keel).
+Zero-dependency starter pack of **21 engineering skills**, **starter agent rules (`AGENTS.starter.md`)**, and **2 Python 3 stdlib safety/hygiene hooks** for **Codex CLI**, **Claude Code**, and **Antigravity** — built to pair with [Keel](https://github.com/davidtandoh/keel) (`v0.1.1+`).
 
 ---
 
-## Skills (`18`)
+## Skills (`21`)
 
 ### Understand & Design
 | Skill | Purpose |
@@ -40,6 +40,13 @@ Zero-dependency starter pack of **18 engineering skills**, **starter agent rules
 | `context-efficient-session` | Keep context windows sharp via tiered reads, bounded logs, and clean task resets. |
 | `unslop-writing` | Tighten padded or generic technical prose while preserving every supported fact and qualifier. |
 
+### Keel Operations
+| Skill | Purpose |
+| --- | --- |
+| `keel-fleet-ops` | Day-0 setup (`keel init`), daily governor/worker/hygiene checks, operator queue, and read-only `keel mcp` diagnostics. |
+| `keel-component-sync` | Spec 21 separation of baseline CLIs vs. `components.lock` v2 sidecars/adapters, pin checks, and `--plan-hash` syncs. |
+| `keel-paired-experiment` | Frozen paired A/B evaluations (`keel experiment plan`, `keel benchmark score`), candid `N` reporting, and `H1 -> H0` rollback. |
+
 ---
 
 ## Starter Rules & Safety Hooks
@@ -59,7 +66,7 @@ See [`hooks/README.md`](hooks/README.md) for copy-paste Claude Code `settings.js
 Preview exact targets before writing:
 
 ```sh
-keel method sync --source ./keel-pack --harness all --json
+keel method sync --source ./keel-pack --harness all --dry-run --json
 ```
 
 Apply across Codex CLI, Claude Code, and Antigravity:
@@ -74,8 +81,37 @@ keel method sync --source ./keel-pack --harness all --apply --json
 # Preview what will be installed
 sh scripts/install.sh --harness all --dry-run
 
-# Install all 18 skills + hooks + starter rules
+# Install all 21 skills + hooks + starter rules
 sh scripts/install.sh --harness all --apply
 ```
 
 Install for one harness only with `--harness codex`, `--harness claude`, or `--harness antigravity`.
+
+---
+
+## Daily Keel `v0.1.1` Quickstart
+
+```sh
+keel init --profile laptop --json
+keel governor status --json
+keel doctor --json
+keel ui
+keel workers --json
+keel cleanup --dry-run --json
+keel decisions --json
+keel inbox status --config fleet.yaml --json
+keel skill-review --json
+keel component check-pins --lock components.lock.yaml --json
+keel adapter check --config fleet.yaml --lock components.lock.yaml --json
+keel mcp
+```
+
+---
+
+## Validate
+
+Run the pack validator to check `manifest.json`, skill frontmatter, hook syntax and guard behavior, public hygiene, and dry-run installation:
+
+```sh
+sh scripts/validate-pack.sh
+```

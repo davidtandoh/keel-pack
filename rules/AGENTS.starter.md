@@ -14,5 +14,6 @@ Drop these defaults into your repository `AGENTS.md`, `CLAUDE.md`, or `~/.gemini
 
 ## Multi-Agent & Safety
 - **Isolate concurrent writers:** Every parallel coding worker owns its own Git worktree and branch.
-- **Proposal-first configuration:** Keep mutating sweeps (`keel housekeep`, prompt/rule updates) behind explicit preview (`--dry-run`) and recorded rollback (`H1 -> H0`).
+- **Proposal-first & plain-English cleanup (Spec 22):** Keep mutating sweeps (`keel cleanup --dry-run` [alias `keel housekeep`], prompt/rule updates) behind explicit preview, Tier 1 allowlists (`--tier safe --apply`), and recorded rollback (`H1 -> H0`).
+- **Pinned component separation (Spec 21):** Keep baseline CLI tools (`mise`) separate from `components.lock` v2 sidecar/adapter pins (`track: upstream | fork`, per-host `source_override`), and verify pins (`keel component check-pins`) before previewing `keel component sync --dry-run`.
 - **Public hygiene:** Scan staged diffs before pushing to public repositories (`hooks/public-hygiene-check.py --staged`).

@@ -42,7 +42,7 @@ case "$HARNESS" in
     ;;
 esac
 
-PACK_ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+PACK_ROOT="$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)"
 HOME_DIR="${HOME:?HOME is not set}"
 
 copy_skill_tree() {
