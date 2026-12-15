@@ -14,5 +14,7 @@ Drop these defaults into your repository `AGENTS.md`, `CLAUDE.md`, or `~/.gemini
 
 ## Multi-Agent & Safety
 - **Isolate concurrent writers:** Every parallel coding worker owns its own Git worktree and branch.
-- **Proposal-first configuration:** Keep mutating sweeps (`keel housekeep`, prompt/rule updates) behind explicit preview (`--dry-run`) and recorded rollback (`H1 -> H0`).
+- **Tier-1 disk cleanup:** Always preview with `keel cleanup --dry-run --json` (alias `keel housekeep`) before running `keel cleanup --tier safe --apply`; deleted caches and scratch targets are permanent.
+- **Snapshot-backed config rollback:** Gate config/rule changes behind `keel proposals` and recorded `keel rollback` (`H1 -> H0`) receipts so prior bytes can be restored cleanly.
+- **Pinned component separation:** Keep baseline CLI tools (`mise`) separate from `components.lock` v2 sidecar/adapter pins (`track: upstream | fork`, top-level component `source_override` in `fleet.yaml`), and verify pins (`keel component check-pins`) before previewing `keel component sync --dry-run`.
 - **Public hygiene:** Scan staged diffs before pushing to public repositories (`hooks/public-hygiene-check.py --staged`).

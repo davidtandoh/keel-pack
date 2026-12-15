@@ -12,7 +12,7 @@ Keep one coordinator thread owning orchestration and final integration. Split wo
 1. **Map dependencies into waves:** Dependent work or overlapping files stay strictly sequential. Independent deliverables (different repos, disjoint modules, read-only research) run in parallel waves.
 2. **Isolate concurrent writers:** Two concurrent writers modifying the same repository **must** each use a separate Git worktree (`git worktree add`) and branch — never share one working tree between writers. Read-only researchers may share a clean checkout.
 3. **Intersect authority:** A child worker's permissions (`read`, `write`, `commit`, `push`, `deploy`) never exceed what the coordinator was granted.
-4. **Prevent runaway fleets:** Before spawning workers, check host admission (`keel router check` / free RAM / load) and cap concurrent writers to healthy host capacity.
+4. **Prevent runaway fleets:** Before spawning workers, check host admission (`keel governor status --json` or MCP tool `keel_governor_status`, plus free RAM / load) and cap concurrent writers to healthy host capacity.
 
 ## Worker Return Contract
 

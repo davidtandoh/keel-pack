@@ -1,6 +1,6 @@
 {
   "name": "keel-pack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "brand": "keel",
   "harnesses": [
@@ -124,6 +124,24 @@
       "category": "multi-agent-and-context",
       "path": "skills/unslop-writing/SKILL.md",
       "description": "Tighten generic or padded technical prose while preserving every supported fact, qualifier, and voice."
+    },
+    {
+      "name": "keel-fleet-ops",
+      "category": "keel-operations",
+      "path": "skills/keel-fleet-ops/SKILL.md",
+      "description": "Day-0 fleet setup, daily admission checks, bounded cleanup, operator queue, and read-only MCP diagnostics for Keel (v0.1.1+)."
+    },
+    {
+      "name": "keel-component-sync",
+      "category": "keel-operations",
+      "path": "skills/keel-component-sync/SKILL.md",
+      "description": "Enforce Spec 21 separation between baseline CLI tools and pinned sidecars/adapters (components.lock v2), verify fleet pins, and execute component syncs safely with dry-run plan hashes."
+    },
+    {
+      "name": "keel-paired-experiment",
+      "category": "keel-operations",
+      "path": "skills/keel-paired-experiment/SKILL.md",
+      "description": "Run honest paired A/B evaluations of skill, rule, or model changes with frozen commits, isolated worktrees, offline scoring, candid sample-size reporting, and reversible H1 -> H0 proposals."
     }
   ],
   "hooks": [
